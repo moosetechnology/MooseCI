@@ -60,6 +60,14 @@ MCIVisualization class >> settings [
 		  (#dsm -> { (#shouldShowSelfDependencies -> booleans) } asDictionary) } asDictionary
 ]
 
+{ #category : 'accessing' }
+MCIVisualization class >> viewTitles [
+
+	^ {
+		  (#dsm -> 'DSM').
+		  (#architecturalMap -> 'Architectural map') } asDictionary
+]
+
 { #category : 'as yet unclassified' }
 MCIVisualization class >> views [
 
@@ -158,6 +166,13 @@ MCIVisualization >> of: aSymbol [
 MCIVisualization >> settings: aDictionary [
 
 	settings := aDictionary
+]
+
+{ #category : 'accessing' }
+MCIVisualization >> title [
+	"Shown in the HTML report, e.g. 'DSM of classes in .*\.ui\..*'"
+
+	^ (self class viewTitles at: view) , ' of ' , of , (in ifNil: [ '' ] ifNotNil: [ ' in ' , in ])
 ]
 
 { #category : 'accessing' }

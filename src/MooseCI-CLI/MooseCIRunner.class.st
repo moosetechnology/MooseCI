@@ -89,19 +89,23 @@ MooseCIRunner >> writeOutput [
 
 { #category : 'writing' }
 MooseCIRunner >> writeOutputOn: aStream [
+	"The visualizations are generated before the report files: the HTML report shows them"
 
-	| reporter files |
+	| reporter visualizations files |
 	reporter := mooseCICore analysisReport.
 	MCIConsoleReportWriter new
 		report: reporter;
 		writeOn: aStream.
 
-	self writeStep: 'Generating report...' on: aStream.
-	files := reporter writeFiles asOrderedCollection.
-
+	visualizations := #(  ).
 	(mooseCICore config visualizations ifNil: [ #(  ) ]) ifNotEmpty: [
 			self writeStep: 'Generating visualizations...' on: aStream.
-			files addAll: (mooseCICore writeVisualizationsIn: reporter outputDirectory / 'visualizations') ].
+			visualizations := mooseCICore exportVisualizationsIn: reporter outputDirectory / 'visualizations'.
+			reporter visualizations: visualizations ].
+
+	self writeStep: 'Generating report...' on: aStream.
+	files := reporter writeFiles asOrderedCollection.
+	files addAll: (visualizations collect: [ :each | each value ]).
 
 	self writeFileList: files on: aStream
 ]
