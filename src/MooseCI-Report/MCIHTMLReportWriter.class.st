@@ -92,12 +92,17 @@ MCIHTMLReportWriter >> inlinedTemplateNamed: aPath closingTag: aTag [
 	^ contents
 ]
 
-{ #category : 'private' }
+{ #category : 'accessing' }
 MCIHTMLReportWriter >> reportJson [
+	"The JSON report, plus the content of each SVG: the HTML report stays a single file"
 
-	^ MCIJSONReportWriter new
-		  report: self report;
-		  jsonString
+	| object |
+	object := (MCIJSONReportWriter new
+		           report: self report;
+		           yourself) jsonObject.
+	object at: 'visualizations' ifPresent: [ :someObjects |
+		someObjects with: self report visualizations do: [ :json :visualization | json at: 'svg' put: visualization value contents ] ].
+	^ STONJSON toStringPretty: object
 ]
 
 { #category : 'accessing' }

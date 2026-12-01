@@ -2,7 +2,14 @@
 
 ## Installation
 
-Load Moose-CI in a Moose image with Metacello. The `default` group installs the core of Moose-CI with Java support:
+Load Moose-CI in a Moose image with Metacello. First lock the Famix and MooseIDE of the image: the Moose image registers them but not as loaded, and some dependencies ask for them from their `development` branches, so they would be partly reloaded and two versions would be mixed.
+
+```smalltalk
+Metacello new baseline: 'Famix'; repository: 'github://moosetechnology/Famix:development/src'; lock.
+Metacello new baseline: 'MooseIDE'; repository: 'github://moosetechnology/MooseIDE:development/src'; lock.
+```
+
+Then load the `default` group, which installs the core of Moose-CI with Java support:
 
 ```smalltalk
 Metacello new

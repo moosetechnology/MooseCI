@@ -7,7 +7,8 @@ Class {
 	#instVars : [
 		'metrics',
 		'violations',
-		'config'
+		'config',
+		'visualizations'
 	],
 	#category : 'MooseCI-Report',
 	#package : 'MooseCI-Report'
@@ -69,6 +70,19 @@ MCIAnalysisReport >> violations [
 MCIAnalysisReport >> violations: anObject [
 
 	violations := anObject
+]
+
+{ #category : 'accessing' }
+MCIAnalysisReport >> visualizations [
+	"Each exported MCIVisualization -> its SVG file"
+
+	^ visualizations ifNil: [ #(  ) ]
+]
+
+{ #category : 'accessing' }
+MCIAnalysisReport >> visualizations: someVisualizationFileAssociations [
+
+	visualizations := someVisualizationFileAssociations
 ]
 
 { #category : 'writing' }

@@ -50,6 +50,25 @@ MooseCICore >> detectProjectLanguage: aDirectoryOrFileReference [
 	config projectLanguage: (MooseCILanguageDetector detect: aDirectoryOrFileReference) primary
 ]
 
+{ #category : 'writing' }
+MooseCICore >> exportVisualizationsIn: aDirectory [
+	"Answer each exported visualization -> its SVG file: a visualization whose view cannot show its entities is skipped"
+
+	| exported |
+	exported := OrderedCollection new.
+	(config visualizations ifNil: [ #(  ) ]) withIndexDo: [ :entry :index |
+			| visualization file |
+			visualization := MCIVisualization fromDictionary: entry.
+			file := aDirectory / (index printString , '-' , visualization fileName).
+
+			(visualization canShowIn: self model)
+				ifTrue: [
+						visualization exportOn: self model to: file.
+						exported add: visualization -> file ]
+				ifFalse: [ ('Visualization ' , index printString , ' skipped: the view cannot show these entities') traceCr ] ].
+	^ exported
+]
+
 { #category : 'initialization' }
 MooseCICore >> initialize [ 
 	metrics := OrderedDictionary new
@@ -147,19 +166,7 @@ MooseCICore >> violations: anObject [
 
 { #category : 'writing' }
 MooseCICore >> writeVisualizationsIn: aDirectory [
-	"Answer the written files: a visualization whose view cannot show its entities is skipped"
+	"Answer the written files"
 
-	| files |
-	files := OrderedCollection new.
-	(config visualizations ifNil: [ #(  ) ]) withIndexDo: [ :entry :index |
-			| visualization file |
-			visualization := MCIVisualization fromDictionary: entry.
-			file := aDirectory / (index printString , '-' , visualization fileName).
-
-			(visualization canShowIn: self model)
-				ifTrue: [
-						visualization exportOn: self model to: file.
-						files add: file ]
-				ifFalse: [ ('Visualization ' , index printString , ' skipped: the view cannot show these entities') traceCr ] ].
-	^ files
+	^ (self exportVisualizationsIn: aDirectory) collect: [ :each | each value ]
 ]

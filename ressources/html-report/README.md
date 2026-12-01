@@ -10,6 +10,7 @@ The page shown by the HTML report. Open `index.html` directly in a browser to pr
   - `summary.js`: header and measures
   - `facets.js`: severity and rule filters
   - `issues.js`: issue list, grouped by category and rule
+  - `visualizations.js`: the exported visualizations (SVGs embedded in the report data), hidden when there are none
   - `theme.js`: light and dark toggle
   - `main.js`: entry point
 - `sample-report.js`: sample data for development only. It is not part of the generated report.

@@ -1,4 +1,5 @@
 SmalltalkCISpec {
+  #preLoading : 'script/lock-moose.st',
   #loading : [
     SCIMetacelloLoadSpec {
       #baseline : 'MooseCI',

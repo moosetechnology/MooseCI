@@ -147,5 +147,17 @@ window.MooseCIReport.sampleReport = {
         }
       ]
     }
+  ],
+  "visualizations": [
+    {
+      "title": "DSM of packages",
+      "file": "visualizations/1-dsm-packages.svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"160\" viewBox=\"0 0 240 160\"><rect width=\"240\" height=\"160\" fill=\"#1f2433\"/><g font-family=\"sans-serif\" font-size=\"11\" fill=\"#fff\"><text x=\"10\" y=\"70\">ui</text><text x=\"10\" y=\"100\">domain</text><text x=\"10\" y=\"130\">infra</text></g><g stroke=\"#555\"><rect x=\"70\" y=\"55\" width=\"30\" height=\"30\" fill=\"#2e3a55\"/><rect x=\"100\" y=\"55\" width=\"30\" height=\"30\" fill=\"#f0736a\"/><rect x=\"130\" y=\"55\" width=\"30\" height=\"30\" fill=\"#2e3a55\"/><rect x=\"70\" y=\"85\" width=\"30\" height=\"30\" fill=\"#2e3a55\"/><rect x=\"100\" y=\"85\" width=\"30\" height=\"30\" fill=\"#2e3a55\"/><rect x=\"130\" y=\"85\" width=\"30\" height=\"30\" fill=\"#6ea8eb\"/><rect x=\"70\" y=\"115\" width=\"30\" height=\"30\" fill=\"#2e3a55\"/><rect x=\"100\" y=\"115\" width=\"30\" height=\"30\" fill=\"#2e3a55\"/><rect x=\"130\" y=\"115\" width=\"30\" height=\"30\" fill=\"#2e3a55\"/></g></svg>"
+    },
+    {
+      "title": "Architectural map of packages in example\\..+",
+      "file": "visualizations/2-architecturalMap-packages.svg",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"300\" height=\"140\" viewBox=\"0 0 300 140\"><rect width=\"300\" height=\"140\" fill=\"#1f2433\"/><g fill=\"#2e3a55\" stroke=\"#fff\" stroke-dasharray=\"6 4\"><rect x=\"120\" y=\"10\" width=\"60\" height=\"30\"/><rect x=\"30\" y=\"95\" width=\"90\" height=\"30\"/><rect x=\"180\" y=\"95\" width=\"80\" height=\"30\"/></g><g stroke=\"#fff\"><line x1=\"140\" y1=\"40\" x2=\"80\" y2=\"95\"/><line x1=\"160\" y1=\"40\" x2=\"220\" y2=\"95\"/></g><g font-family=\"sans-serif\" font-size=\"14\" fill=\"#fff\"><text x=\"140\" y=\"30\">ui</text><text x=\"50\" y=\"115\">domain</text><text x=\"205\" y=\"115\">infra</text></g></svg>"
+    }
   ]
 };

@@ -41,5 +41,6 @@
     return;
   }
   R.renderSummary();
+  R.renderVisualizations();
   R.render();
 })(window.MooseCIReport = window.MooseCIReport || {});

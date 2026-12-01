@@ -53,15 +53,15 @@ You can configure the output in `moose-ci.ston`:
 After the report, `analyze` lists every file it wrote, relative to the project:
 
 ```
-Generating report...
 Generating visualizations...
+Generating report...
 Files
     .moose-ci/report/report-<TIMESTAMP>.json
     .moose-ci/report/report-<TIMESTAMP>.html
     .moose-ci/report/visualizations/1-dsm-packages.svg
 ```
 
-`Generating visualizations...` is only printed when the config has [visualizations](#visualizations).
+`Generating visualizations...` is only printed when the config has [visualizations](#visualizations). They are generated first, so that the reports can include them.
 
 ## Rules
 
@@ -153,6 +153,11 @@ These are the settings of the MooseIDE browsers.
 ### Output
 
 The SVG files are written to `<outputPath>/visualizations/<N>-<view>-<of>.svg`, where `<N>` is the position of the entry in the list, for example `.moose-ci/report/visualizations/1-dsm-packages.svg`.
+
+The reports include them too:
+
+- the JSON report lists them under `visualizations`, each with a `title` (for example `DSM of classes in .*\.ui\..*`) and its `file`, relative to the report folder;
+- the HTML report shows them between the summary and the issues, with a link to open each one at full size. The SVGs are embedded in the page, so the HTML report is still a single file.
 
 An entry whose view cannot show the selected entities is skipped, with a message in the console. If `#in` matches nothing, the SVG is written but empty: check the regex against the mooseNames.
 
