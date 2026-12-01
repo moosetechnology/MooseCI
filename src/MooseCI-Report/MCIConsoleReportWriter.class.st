@@ -57,8 +57,10 @@ MCIConsoleReportWriter >> writeMetricsOn: aStream [
 		lf.
 
 	metrics keysAndValuesDo: [ :key :value |
+			| metric |
+			metric := MCIMetrics metricAt: key.
 			aStream
-				nextPutAll: '    ' , value asString , ' ' , (MCIMetrics metricAt: key) metricName;
+				nextPutAll: '    ' , (metric formatValue: value) , ' ' , metric metricName;
 				lf ]
 ]
 
