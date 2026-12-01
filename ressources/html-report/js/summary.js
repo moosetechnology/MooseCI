@@ -38,13 +38,25 @@
     return cell;
   }
 
+  // Lines of code in thousands from 1000, like the console (MCIPyLinesOfCodeMetric class >> formatValue:):
+  // 22893 -> 22.9k, 1049 -> 1k. The exact value stays in the title.
+  function metricMeasure(key, value) {
+    if (key !== 'loc' || typeof value !== 'number' || value < 1000) {
+      return measure(R.humanize(key), value);
+    }
+    var tenths = Math.round(value / 100);
+    var cell = measure(R.humanize(key), (tenths % 10 === 0 ? String(tenths / 10) : (tenths / 10).toFixed(1)) + 'k');
+    cell.title = value + ' lines';
+    return cell;
+  }
+
   function renderMeasures(report) {
     var measures = document.getElementById('measures');
     var metrics = report.metrics || {};
     R.clear(measures);
 
     Object.keys(metrics).forEach(function (key) {
-      measures.appendChild(measure(R.humanize(key), metrics[key]));
+      measures.appendChild(metricMeasure(key, metrics[key]));
     });
     measures.appendChild(issuesMeasure());
     R.CATEGORIES.forEach(function (category) {
