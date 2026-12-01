@@ -4,6 +4,8 @@ SmalltalkCISpec {
       #baseline : 'MooseCI',
       #directory : 'src',
       #load : [ 'all' ],
+      #onConflict : #useLoaded,
+      #onUpgrade : #useLoaded,
       #registerInIceberg : true
     }
   ],
