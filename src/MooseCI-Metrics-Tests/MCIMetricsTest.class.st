@@ -56,3 +56,9 @@ MCIMetricsTest >> testMetricAtNotFound [
 
 	self assertBlock: [ MCIMetrics metricAt: #a_non_existing_metric_key ] raises: MCIMetricNotFoundError
 ]
+
+{ #category : 'tests' }
+MCIMetricsTest >> testMetricsShowTheirValueAsIs [
+
+	self assert: (MCINumberOfClassesMetric formatValue: 1234) equals: '1234'
+]

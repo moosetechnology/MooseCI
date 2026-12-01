@@ -38,6 +38,13 @@ MCIAbstractMetric class >> description [
 	^ self metricName
 ]
 
+{ #category : 'printing' }
+MCIAbstractMetric class >> formatValue: aNumber [
+	"How the value is shown in the console; the reports keep the exact value"
+
+	^ aNumber printString
+]
+
 { #category : 'accessing' }
 MCIAbstractMetric class >> key [
 
