@@ -1,11 +1,10 @@
 SmalltalkCISpec {
+  #preLoading : 'script/lock-moose.st',
   #loading : [
     SCIMetacelloLoadSpec {
       #baseline : 'MooseCI',
       #directory : 'src',
       #load : [ 'all' ],
-      #onConflict : #useLoaded,
-      #onUpgrade : #useLoaded,
       #registerInIceberg : true
     }
   ],

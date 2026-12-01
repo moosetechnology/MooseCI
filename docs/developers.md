@@ -2,16 +2,19 @@
 
 ## Installation
 
-Load Moose-CI in a Moose image with Metacello. The `onConflict:` and `onUpgrade:` lines keep the Famix and MooseIDE already in the image: some dependencies ask for them from their `development` branches, and reloading part of them would mix two versions.
+Load Moose-CI in a Moose image with Metacello. First lock the Famix and MooseIDE of the image: the Moose image registers them but not as loaded, and some dependencies ask for them from their `development` branches, so they would be partly reloaded and two versions would be mixed.
 
-The `default` group installs the core of Moose-CI with Java support:
+```smalltalk
+Metacello new baseline: 'Famix'; repository: 'github://moosetechnology/Famix:development/src'; lock.
+Metacello new baseline: 'MooseIDE'; repository: 'github://moosetechnology/MooseIDE:development/src'; lock.
+```
+
+Then load the `default` group, which installs the core of Moose-CI with Java support:
 
 ```smalltalk
 Metacello new
   baseline: 'MooseCI';
   repository: 'github://moosetechnology/MooseCI:master/src';
-  onConflict: [ :ex | ex useLoaded ];
-  onUpgrade: [ :ex | ex useLoaded ];
   load.
 ```
 
@@ -21,8 +24,6 @@ To also install Python support, load the `python` group:
 Metacello new
   baseline: 'MooseCI';
   repository: 'github://moosetechnology/MooseCI:master/src';
-  onConflict: [ :ex | ex useLoaded ];
-  onUpgrade: [ :ex | ex useLoaded ];
   load: #( 'default' 'python' ).
 ```
 
@@ -32,8 +33,6 @@ To install everything, load the `all` group:
 Metacello new
   baseline: 'MooseCI';
   repository: 'github://moosetechnology/MooseCI:master/src';
-  onConflict: [ :ex | ex useLoaded ];
-  onUpgrade: [ :ex | ex useLoaded ];
   load: #( 'all' ).
 ```
 
