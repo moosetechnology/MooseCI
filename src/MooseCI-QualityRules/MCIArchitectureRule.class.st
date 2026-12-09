@@ -60,7 +60,7 @@ MCIArchitectureRule >> conditionsOn: aMooseModel [
 	| modules |
 	modules := self modulesOn: aMooseModel.
 	^ (self thresholdAt: #constraints) collect: [ :sentence |
-			  (self constraintFrom: sentence modules: modules)
+			  (MCIArchitectureCondition on: (self constraintFrom: sentence modules: modules))
 				  severity: self severity;
 				  yourself ]
 ]
@@ -124,7 +124,7 @@ MCIArchitectureRule >> modulesOn: aMooseModel [
 
 { #category : 'accessing' }
 MCIArchitectureRule >> queryHandler [
-	"Each constraint brings its own DCLQueryHandler (see DCLAbstractConstraint>>asCBCondition). Use #conditionsOn:"
+	"Each constraint is run by its own MCIArchitectureCondition. Use #conditionsOn:"
 
 	^ self shouldNotImplement
 ]

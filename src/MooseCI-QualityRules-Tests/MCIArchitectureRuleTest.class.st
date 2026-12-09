@@ -170,7 +170,6 @@ MCIArchitectureRuleTest >> testConstraintFromModulesInvoke [
 MCIArchitectureRuleTest >> testExcludeRemovesViolation [
 
 	| rule constraint |
-	
 	rule := self
 		        ruleWithModules: {
 				        (#ui -> {
@@ -179,7 +178,7 @@ MCIArchitectureRuleTest >> testExcludeRemovesViolation [
 				        (#domain -> '.*\.domain\..*').
 				        (#infra -> '.*\.infra\..*') } asDictionary
 		        sentences: #( 'ui canOnly invoke domain' ).
-	constraint := (rule conditionsOn: self model) first.
+	constraint := (rule conditionsOn: self model) first constraint.
 
 	self assert: constraint check isEmpty
 ]
