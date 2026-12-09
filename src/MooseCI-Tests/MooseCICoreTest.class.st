@@ -22,6 +22,23 @@ MooseCICoreTest >> setUp [
 ]
 
 { #category : 'tests' }
+MooseCICoreTest >> testIgnoredFilesHaveNoIssues [
+
+	| files |
+	mooseCICore config ignore: #( 'NoDocstring.java' ).
+	mooseCICore projectPath: MooseCIBridge mockProjectTests / 'java-only'.
+	mooseCICore loadProject.
+	mooseCICore runCritics.
+
+	files := mooseCICore violations values flatCollect: [ :violations |
+		         violations collect: [ :violation | (MCIAnalysisReport locatedEntityOf: violation violatingEntity) sourceAnchor fileName ] ].
+	self deny: (files anySatisfy: [ :each | each endsWith: 'NoDocstring.java' ]).
+	self assert: (files anySatisfy: [ :each | each endsWith: 'Main.java' ]).
+	"Every rule is still reported, even when all its issues are ignored"
+	self assert: mooseCICore violations size equals: mooseCICore config rules size
+]
+
+{ #category : 'tests' }
 MooseCICoreTest >> testLoadProject [
 
 	| projectPath |

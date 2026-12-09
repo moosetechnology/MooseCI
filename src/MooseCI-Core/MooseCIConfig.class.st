@@ -9,7 +9,8 @@ Class {
 		'outputPath',
 		'visualizations',
 		'isRemote',
-		'gitProjectUrl'
+		'gitProjectUrl',
+		'ignore'
 	],
 	#category : 'MooseCI-Core',
 	#package : 'MooseCI-Core'
@@ -140,6 +141,15 @@ MooseCIConfig >> checkConstraint: aSentence modules: modules into: errors [
 MooseCIConfig >> checkGitProjectUrlInto: errors [
 
 	(isRemote and: [ gitProjectUrl isNil ]) ifTrue: [ errors add: 'gitProjectUrl is not set' ]
+]
+
+{ #category : 'validation' }
+MooseCIConfig >> checkIgnoreInto: errors [
+
+	ignore ifNil: [ ^ self ].
+	(ignore isString or: [ ignore isCollection not ]) ifTrue: [ ^ errors add: 'ignore must be a list of path patterns' ].
+
+	ignore do: [ :each | each isString ifFalse: [ errors add: 'ignore entries must be strings: ' , each printString ] ]
 ]
 
 { #category : 'validation' }
@@ -348,6 +358,25 @@ MooseCIConfig >> gitProjectUrl: aString [
 ]
 
 { #category : 'accessing' }
+MooseCIConfig >> ignore [
+	"Path patterns (see MCIIgnorePatterns) of the files whose issues are not reported"
+
+	^ ignore
+]
+
+{ #category : 'accessing' }
+MooseCIConfig >> ignore: someGlobs [
+
+	ignore := someGlobs
+]
+
+{ #category : 'accessing' }
+MooseCIConfig >> ignoredFiles [
+
+	^ MCIIgnorePatterns on: (ignore ifNil: [ #(  ) ])
+]
+
+{ #category : 'accessing' }
 MooseCIConfig >> isRemote [
 
 	^ isRemote
@@ -449,6 +478,7 @@ MooseCIConfig >> validationErrors [
 	self checkMetricsInto: errors.
 	self checkProjectLanguageInto: errors.
 	self checkVisualizationsInto: errors.
+	self checkIgnoreInto: errors.
 	^ errors
 ]
 

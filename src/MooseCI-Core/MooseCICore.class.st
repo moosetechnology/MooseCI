@@ -120,6 +120,19 @@ MooseCICore >> projectPath: anObject [
 	projectPath := anObject
 ]
 
+{ #category : 'private' }
+MooseCICore >> projectRelativeFileOf: aViolatingEntity [
+	"The source file of an issue, relative to the analyzed project as the #ignore patterns are"
+
+	| fileName root |
+	fileName := (MCIAnalysisReport locatedEntityOf: aViolatingEntity) sourceAnchor ifNotNil: [ :anchor | anchor fileName ].
+	(fileName isNil or: [ projectPath isNil ]) ifTrue: [ ^ fileName ].
+	root := projectPath asFileReference fullName , '/'.
+	^ (fileName beginsWith: root)
+		  ifTrue: [ fileName allButFirst: root size ]
+		  ifFalse: [ fileName ]
+]
+
 { #category : 'loading' }
 MooseCICore >> runAnalysis [
 
@@ -143,7 +156,7 @@ MooseCICore >> runCritics [
 
 			         mciQualityRule ].
 
-	violations := MCIQualityRules runRules: rules on: mciProjectModel
+	violations := self withoutIgnored: (MCIQualityRules runRules: rules on: mciProjectModel)
 ]
 
 { #category : 'loading' }
@@ -162,6 +175,19 @@ MooseCICore >> violations [
 MooseCICore >> violations: anObject [
 
 	violations := anObject
+]
+
+{ #category : 'private' }
+MooseCICore >> withoutIgnored: someViolationsByRule [
+	"Drop the issues located in a file matched by #ignore; the files stay in the model, so their types still resolve"
+
+	| ignored |
+	ignored := config ignoredFiles.
+	someViolationsByRule keysAndValuesDo: [ :rule :someViolations |
+			someViolationsByRule
+				at: rule
+				put: (someViolations reject: [ :violation | ignored includesFile: (self projectRelativeFileOf: violation violatingEntity) ]) ].
+	^ someViolationsByRule
 ]
 
 { #category : 'writing' }

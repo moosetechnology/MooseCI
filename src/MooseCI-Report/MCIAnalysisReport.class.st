@@ -14,6 +14,15 @@ Class {
 	#package : 'MooseCI-Report'
 }
 
+{ #category : 'accessing' }
+MCIAnalysisReport class >> locatedEntityOf: aViolatingEntity [
+	"The entity whose source file and lines locate an issue: for a dependency (an association), its source"
+
+	^ aViolatingEntity isAssociation
+		  ifTrue: [ aViolatingEntity source ]
+		  ifFalse: [ aViolatingEntity ]
+]
+
 { #category : 'instance creation' }
 MCIAnalysisReport class >> newFrom: aMCIConfig metrics: aMCIMetricsReport violations: aDictionnary [
 

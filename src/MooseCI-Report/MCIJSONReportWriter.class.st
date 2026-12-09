@@ -20,17 +20,15 @@ MCIJSONReportWriter class >> formatKey [
 { #category : 'as yet unclassified' }
 MCIJSONReportWriter >> entityObject: anEntity [
 
-	| anchor located label target |
-	located := anEntity.
+	| anchor label target |
 	label := anEntity isAssociation
 		         ifTrue: [
-				         located := anEntity source.
 				         target := anEntity target.
 				         target isCollection ifTrue: [ target := target ifEmpty: [ nil ] ifNotEmpty: [ :c | c anyOne ] ].
 				         anEntity source name , ' -> ' , (target ifNil: [ '?' ] ifNotNil: [ :t | t name ]) ]
 		         ifFalse: [ anEntity name ].
 
-	anchor := located sourceAnchor.
+	anchor := (MCIAnalysisReport locatedEntityOf: anEntity) sourceAnchor.
 
 	^ OrderedDictionary newFrom: {
 			  ('entity' -> label).
