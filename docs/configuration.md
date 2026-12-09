@@ -102,6 +102,31 @@ You can also choose which metrics to compute:
 
 Metrics can be omitted (or set to an empty list) if you do not want to compute any metric.
 
+## Ignoring files
+
+To stop reporting issues in some files, such as generated code or tests, list them in `#ignore`, with patterns similar to a `.gitignore`:
+
+```ston
+...
+#ignore : [
+		'generated/**',
+		'**/test/**',
+		'*Test.java'
+]
+...
+```
+
+Patterns are matched against the path of each issue's file, relative to the analyzed project folder:
+
+- `*` matches any characters except `/`: `*Test.java`;
+- `**` matches any characters, `/` included: `generated/**` is everything under `generated/`, and `**/test/**` is any `test` folder, at any depth;
+- `?` matches one character except `/`;
+- a pattern without `/` matches the file name in any folder: `*Test.java` matches `FooTest.java` and `a/b/FooTest.java`.
+
+Ignored files are still analyzed: they stay in the model, so the types they define are still known when analyzing the other files. Only their issues are hidden from the reports. The metrics still count them.
+
+`#ignore` must be a list of strings; any other value stops `analyze` with an error.
+
 ## Visualizations
 
 Moose-CI can export visualizations of [MooseIDE](https://github.com/moosetechnology/MooseIDE) as SVG files. Each entry of `#visualizations` writes one SVG, drawn by the MooseIDE browser of its view, without opening it:
