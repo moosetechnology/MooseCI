@@ -79,9 +79,9 @@ MooseCICore >> loadProject [
 
 	| loader |
 	self detectProjectLanguage: self projectPath.
-	
+
 	loader := MooseCIProjectLoader forLanguage: config projectLanguage.
-	mciProjectModel := loader load: self projectPath
+	mciProjectModel := loader load: self projectPath config: config
 ]
 
 { #category : 'accessing' }

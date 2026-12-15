@@ -15,10 +15,12 @@ jobs:
         include:
           - moose: '13'
             smalltalk: Moose64-13
-          # smalltalkCI has no Moose64-14 image: download Moose 14 and run it on the Pharo 14 VM
-          - moose: '14'
-            smalltalk: Pharo64-14
-            image-url: https://github.com/moosetechnology/Moose/releases/download/continuous/Moose14-development-Pharo64-14.zip
+          # Moose 14 is ignored for now.
+          # To bring it back, uncomment these lines (smalltalkCI has no Moose64-14 image:
+          # the "Download Moose image" step below downloads Moose 14 and runs it on the Pharo 14 VM)
+          # - moose: '14'
+          #   smalltalk: Pharo64-14
+          #   image-url: https://github.com/moosetechnology/Moose/releases/download/continuous/Moose14-development-Pharo64-14.zip
     steps:
       - uses: actions/checkout@v3
         with:

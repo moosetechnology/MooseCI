@@ -28,6 +28,13 @@ MooseCIProjectLoader class >> load: aProjectFilePath [
 ]
 
 { #category : 'as yet unclassified' }
+MooseCIProjectLoader class >> load: aProjectFilePath config: aMooseCIConfig [
+	"Languages whose loader takes options from the config override me"
+
+	^ self load: aProjectFilePath
+]
+
+{ #category : 'as yet unclassified' }
 MooseCIProjectLoader class >> supportsLanguage: aSymbol [
 
 	^ self languageNameSymbol = aSymbol

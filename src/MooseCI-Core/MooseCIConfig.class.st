@@ -10,7 +10,8 @@ Class {
 		'visualizations',
 		'isRemote',
 		'gitProjectUrl',
-		'ignore'
+		'ignore',
+		'verveineJ'
 	],
 	#category : 'MooseCI-Core',
 	#package : 'MooseCI-Core'
@@ -311,6 +312,28 @@ MooseCIConfig >> checkThresholdsValue: anAssociation into: errors [
 ]
 
 { #category : 'validation' }
+MooseCIConfig >> checkVerveineJInto: errors [
+
+	verveineJ ifNil: [ ^ self ].
+	verveineJ isDictionary ifFalse: [ ^ errors add: 'verveineJ must be a dictionary of options' ].
+
+	verveineJ keysAndValuesDo: [ :option :value | (self checkVerveineJOption: option value: value) ifNotNil: [ :error | errors add: error ] ]
+]
+
+{ #category : 'validation' }
+MooseCIConfig >> checkVerveineJOption: anOption value: aValue [
+	"Answer the error of this #verveineJ option, or nil"
+
+	| isPathList |
+	isPathList := aValue isArray and: [ aValue allSatisfy: #isString ].
+	anOption = #alllocals ifTrue: [ ^ (aValue isKindOf: Boolean) ifFalse: [ 'verveineJ alllocals must be true or false' ] ].
+	anOption = #autocp ifTrue: [ ^ aValue isString ifFalse: [ 'verveineJ autocp must be a folder path' ] ].
+	anOption = #cp ifTrue: [ ^ isPathList ifFalse: [ 'verveineJ cp must be a list of paths' ] ].
+	anOption = #excludepath ifTrue: [ ^ isPathList ifFalse: [ 'verveineJ excludepath must be a list of patterns' ] ].
+	^ 'unknown verveineJ option: ' , anOption asString , ' (alllocals, autocp, cp, excludepath)'
+]
+
+{ #category : 'validation' }
 MooseCIConfig >> checkVisualization: aSpec named: aLabel into: errors [
 
 	aSpec isDictionary ifFalse: [ ^ errors add: aLabel , ' must be a dictionary with #view, #of, and optional #in and #settings' ].
@@ -479,7 +502,21 @@ MooseCIConfig >> validationErrors [
 	self checkProjectLanguageInto: errors.
 	self checkVisualizationsInto: errors.
 	self checkIgnoreInto: errors.
+	self checkVerveineJInto: errors.
 	^ errors
+]
+
+{ #category : 'accessing' }
+MooseCIConfig >> verveineJ [
+	"The VerveineJ options of a Java project (see MCIVerveineJ class>>#fromDictionary:in:), or nil for the defaults"
+
+	^ verveineJ
+]
+
+{ #category : 'accessing' }
+MooseCIConfig >> verveineJ: aDictionary [
+
+	verveineJ := aDictionary
 ]
 
 { #category : 'accessing' }

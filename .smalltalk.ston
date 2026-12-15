@@ -7,8 +7,5 @@ SmalltalkCISpec {
       #load : [ 'all' ],
       #registerInIceberg : true
     }
-  ],
-  #preTesting : SCICustomScript {
-    #path : 'script/smalltalkci-verveinej.st'
-  }
+  ]
 }
