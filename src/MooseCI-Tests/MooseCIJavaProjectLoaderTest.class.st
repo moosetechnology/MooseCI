@@ -9,6 +9,20 @@ Class {
 }
 
 { #category : 'tests' }
+MooseCIJavaProjectLoaderTest >> testExcludedFilesAreNotParsed [
+
+	| config model |
+	config := MooseCIConfig new
+		          verveineJ: { (#excludepath -> #( '*DummyClass.java' )) } asDictionary;
+		          yourself.
+
+	model := MooseCIJavaProjectLoader load: MooseCIBridge mockProjectTests / 'java-only' config: config.
+
+	self deny: (model allModelClasses anySatisfy: [ :class | class name = 'DummyClass' ]).
+	self assert: (model allModelClasses anySatisfy: [ :class | class name = 'Main' ])
+]
+
+{ #category : 'tests' }
 MooseCIJavaProjectLoaderTest >> testJavaLoaderIsSelectedForJava [
 
 	self
