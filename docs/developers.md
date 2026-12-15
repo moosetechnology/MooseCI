@@ -42,6 +42,15 @@ Available groups:
 - `python`: Python support (depends on `MoosePy` and `TreeSitter`).
 - `all`: everything.
 
+### VerveineJ
+
+Java projects are parsed by [VerveineJ](https://github.com/moosetechnology/VerveineJ), run by `MCIVerveineJ` with `java -jar`, so a Java runtime must be installed. The jar is:
+
+1. the file named by the `VERVEINEJ_JAR` environment variable, if it exists (the Docker image and the CI set it);
+2. otherwise `~/.moose-ci/verveinej/VerveineJ-<version>.jar`, downloaded from the VerveineJ releases the first time and then reused by every project and image. The version is `MCIVerveineJ class >> defaultVersion`.
+
+VerveineJ writes its JSON in a temporary file, deleted after the import: nothing is written in the analyzed project.
+
 ## Create a new rule
 
 A rule is a subclass of `MCIAbstractQualityRule`. It must implement:
