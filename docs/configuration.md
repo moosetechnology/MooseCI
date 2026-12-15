@@ -127,6 +127,38 @@ Ignored files are still analyzed: they stay in the model, so the types they defi
 
 `#ignore` must be a list of strings; any other value stops `analyze` with an error.
 
+## VerveineJ options
+
+Java projects are parsed by [VerveineJ](https://github.com/moosetechnology/VerveineJ). `#verveineJ` passes it some of its command-line options:
+
+```ston
+...
+#verveineJ : {
+		#alllocals : true,
+		#autocp : 'lib',
+		#cp : [ 'libs/a.jar', 'classes' ],
+		#excludepath : [ '*/generated/*' ]
+}
+...
+```
+
+| Option | VerveineJ flag | Value | Default |
+|---|---|---|---|
+| `#alllocals` | `-alllocals` | `true` or `false`: also output local variables of primitive types | `true` |
+| `#autocp` | `-autocp <folder>` | a folder: every jar under it is added to the classpath | none |
+| `#cp` | `-cp <a>:<b>` | a list of jars or class folders for the classpath | none |
+| `#excludepath` | `-excludepath <glob>` (once per pattern) | a list of patterns of files not to parse | none |
+
+Every option is optional, and so is `#verveineJ`: without it, VerveineJ runs with `-alllocals` only.
+
+- Paths of `#autocp` and `#cp` are relative to the analyzed project folder (absolute paths are kept).
+- `#excludepath` patterns are VerveineJ's: they are matched against the absolute path of each file, `*` matches any characters, and a pattern that starts with neither `/` nor `*` matches anywhere in the path. So `*/generated/*` excludes every file under a `generated` folder.
+- A classpath lets VerveineJ resolve the types of the project's libraries instead of making stubs.
+
+`#excludepath` or `#ignore`? An excluded file is not parsed at all: it is not in the model, its types are unknown to the other files, and the metrics do not count it. An ignored file is parsed, but its issues are not reported.
+
+`#verveineJ` is only used for Java projects. Unknown options and wrong values stop `analyze` with an error.
+
 ## Visualizations
 
 Moose-CI can export visualizations of [MooseIDE](https://github.com/moosetechnology/MooseIDE) as SVG files. Each entry of `#visualizations` writes one SVG, drawn by the MooseIDE browser of its view, without opening it:
