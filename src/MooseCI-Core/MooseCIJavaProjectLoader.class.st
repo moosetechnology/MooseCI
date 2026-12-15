@@ -14,10 +14,19 @@ MooseCIJavaProjectLoader class >> languageNameSymbol [
 { #category : 'as yet unclassified' }
 MooseCIJavaProjectLoader class >> load: aProjectFilePath [
 
-	| model |
-	
-	model := MCIFamixJavaFoldersImporter importFolder: aProjectFilePath asFileReference.
-	model rootFolder: aProjectFilePath.
-	
+	| folder json model |
+	folder := aProjectFilePath asFileReference.
+	json := FileLocator temp / ('moose-ci-' , UUID new asString , '.json').
+	[
+		MCIVerveineJ new parse: folder into: json.
+		model := FamixJavaModel new.
+		FamixJSONFileImporter new
+			model: model;
+			inputFile: json;
+			run ] ensure: [ json ensureDelete ].
+
 	^ model
+		  name: folder basename;
+		  rootFolder: aProjectFilePath;
+		  yourself
 ]
